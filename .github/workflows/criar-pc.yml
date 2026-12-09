@@ -1,0 +1,27 @@
+
+name: SILVA CLOUD RDP
+
+on:
+  workflow_dispatch:
+    inputs:
+      sistema:
+        description: "Sistema operacional"
+        required: true
+        type: choice
+        options:
+          - Ubuntu
+          - Windows Server
+
+jobs:
+  criar-pc:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Iniciar solicitação
+        run: echo "Solicitação SILVA CLOUD RDP recebida!"
+
+      - name: Mostrar sistema escolhido
+        run: echo "Sistema: ${{ inputs.sistema }}"
+
+      - name: Status
+        run: echo "Solicitação processada com sucesso."
